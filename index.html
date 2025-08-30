@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relationship History Table</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        th {
+            background: rgba(255, 255, 255, 0.2);
+            font-weight: bold;
+            position: sticky;
+            top: 0;
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .relationship-number {
+            font-weight: bold;
+            color: #ff6b6b;
+        }
+
+        .details-panel {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .image-container {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .detail-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .text-content {
+            line-height: 1.6;
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .glow-effect {
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 10px #ff6b6b; }
+            to { box-shadow: 0 0 20px #4ecdc4, 0 0 30px #ff6b6b; }
+        }
+
+        .color-transition {
+            transition: filter 2s ease-in-out;
+        }
+
+        .voice-controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        button {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            table {
+                font-size: 14px;
+            }
+            
+            th, td {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Your Relationship Journey</h1>
+        
+        <div class="table-container">
+            <table id="relationshipsTable">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Ex Partner</th>
+                        <th>Grade/Period</th>
+                        <th>Situation</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr data-id="1">
+                        <td class="relationship-number">1st Ex</td>
+                        <td>Bipolar/Bisexual</td>
+                        <td>Grade 9 - Senior High</td>
+                        <td>Self-love focused, immature graduation</td>
+                        <td>Used & moved on</td>
+                    </tr>
+                    <tr data-id="2">
+                        <td class="relationship-number">2nd Ex</td>
+                        <td>Third Party</td>
+                        <td>College LPU</td>
+                        <td>Couldn't move on, red flag behavior</td>
+                        <td>Avoided commitment</td>
+                    </tr>
+                    <tr data-id="3">
+                        <td class="relationship-number">3rd Ex</td>
+                        <td>Intramuros</td>
+                        <td>College</td>
+                        <td>Cheated with boyfriend, confusion</td>
+                        <td>Moved on to others</td>
+                    </tr>
+                    <tr data-id="4">
+                        <td class="relationship-number">4th Ex</td>
+                        <td>Lavanderia</td>
+                        <td>PLM Nursing</td>
+                        <td>Rushed confession, 50/50 situation</td>
+                        <td>Hanging onto past</td>
+                    </tr>
+                    <tr data-id="5">
+                        <td class="relationship-number">5th Ex</td>
+                        <td>Whiskey Alfonso</td>
+                        <td>College</td>
+                        <td>Confession rejected, door slammed</td>
+                        <td>Still not over</td>
+                    </tr>
+                    <tr data-id="6">
+                        <td class="relationship-number">6th Ex</td>
+                        <td>Freedom Wall</td>
+                        <td>3rd Year College</td>
+                        <td>Bullied, no forever mentality</td>
+                        <td>Utak mapurol</td>
+                    </tr>
+                    <tr data-id="7">
+                        <td class="relationship-number">7th Ex</td>
+                        <td>Z-Axis</td>
+                        <td>4th Year 2nd Sem</td>
+                        <td>Last love, crush not ready</td>
+                        <td>Bigamy experience</td>
+                    </tr>
+                    <tr data-id="8">
+                        <td class="relationship-number">8th Ex</td>
+                        <td>Polygamy Era</td>
+                        <td>Post-Z-Axis</td>
+                        <td>Thyroid cancer connection</td>
+                        <td>Future plans</td>
+                    </tr>
+                    <tr data-id="9">
+                        <td class="relationship-number">9th Ex</td>
+                        <td>Centillion Partners</td>
+                        <td>Future Vision</td>
+                        <td>Age 30+ polygamy goals</td>
+                        <td>Infinite relationships</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="detailsPanel" class="details-panel">
+            <div class="image-container">
+                <img id="detailImage" src="" alt="Relationship Image" class="detail-image color-transition">
+            </div>
+            <div id="textContent" class="text-content"></div>
+            <div class="voice-controls">
+                <button onclick="playVoice()">Play Voice</button>
+                <button onclick="pauseVoice()">Pause</button>
+                <button onclick="changeColor()">Change Color</button>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Remember: Every relationship teaches us something valuable about ourselves.</p>
+        </div>
+    </div>
+
+    <script>
+        // Relationship data
+        const relationshipData = {
+            1: {
+                image: "https://picsum.photos/seed/ex1/400/300.jpg",
+                text: "Grade 9 to Senior High relationship. Focused on self-love, graduated while being used. Learned about boundaries and self-respect.",
+                voiceText: "My first serious relationship taught me about setting boundaries and understanding my worth."
+            },
+            2: {
+                image: "https://picsum.photos/seed/ex2/400/300.jpg",
+                text: "College LPU encounter with third party. Red flag behavior noticed early. Avoided commitment and recognized the importance of choosing partners wisely.",
+                voiceText: "The second relationship was a lesson in recognizing red flags and valuing my own needs."
+            },
+            3: {
+                image: "https://picsum.photos/seed/ex3/400/300.jpg",
+                text: "Intramuros situation with someone who had a boyfriend. Confusion between third parties and original partners. Realized the importance of clear communication.",
+                voiceText: "This complicated situation taught me about the value of honest communication in relationships."
+            },
+            4: {
+                image: "https://picsum.photos/seed/ex4/400/300.jpg",
+                text: "Lavanderia at PLM Nursing. Rushed confession during a delicate time. Experienced the 50/50 uncertainty and learned patience in matters of the heart.",
+                voiceText: "The fourth relationship reminded me that timing and patience are crucial in forming genuine connections."
+            },
+            5: {
+                image: "https://picsum.photos/seed/ex5/400/300.jpg",
+                text: "Whiskey Alfonso confession that led to rejection. Door slammed shut metaphorically. Still processing feelings from previous relationships.",
+                voiceText: "Even rejection has its lessons - it showed me areas where I still needed healing."
+            },
+            6: {
+                image: "https://picsum.photos/seed/ex6/400/300.jpg",
+                text: "Bullied at Freedom Wall during 3rd year college. Encountered someone with 'utak mapurol' mentality. Learned there's no forever guarantee in relationships.",
+                voiceText: "This experience taught me resilience and that not everyone is ready for the same kind of commitment."
+            },
+            7: {
+                image: "https://picsum.photos/seed/ex7/400/300.jpg",
+                text: "Z-Axis in 4th Year 2nd Semester - last love before focusing on monogamy. Crush wasn't ready to move on, leading to bigamy realization.",
+                voiceText: "The seventh relationship brought clarity about what I truly wanted in a long-term partnership."
+            },
+            8: {
+                image: "https://picsum.photos/seed/ex8/400/300.jpg",
+                text: "Polygamy era following Z-Axis experience. Connected thyroid health to relationship patterns. Planning future with multiple partners by age 30.",
+                voiceText: "This phase represents growth and understanding how past experiences shape future choices."
+            },
+            9: {
+                image: "https://picsum.photos/seed/ex9/400/300.jpg",
+                text: "Centillion partners vision for age 30+. Goal of 100 girlfriends through concubinage vs adultery model. Scaling relationships exponentially.",
+                voiceText: "Looking forward to building meaningful connections with many people in the coming years."
+            }
+        };
+
+        // Audio context for voice synthesis
+        let audioContext;
+        let currentVoice;
+
+        // Initialize audio context
+        function initAudio() {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        // Simple text-to-speech simulation
+        function playVoice() {
+            initAudio();
+            const selectedId = document.querySelector('.details-panel').dataset.selected;
+            const voiceText = relationshipData[selectedId].voiceText;
+            
+            // Create speech synthesis if available, otherwise use simple beep
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(voiceText);
+                utterance.rate = 0.8;
+                utterance.pitch = 1;
+                speechSynthesis.speak(utterance);
+            } else {
+                // Fallback: Play a simple beep sound
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.value = 800;
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 1);
+                
+                oscillator.start();
+                oscillator.stop(audioContext.currentTime + 1);
+            }
+        }
+
+        function pauseVoice() {
+            if ('speechSynthesis' in window && speechSynthesis.speaking) {
+                speechSynthesis.pause();
+            }
+        }
+
+        // Change color effect
+        function changeColor() {
+            const image = document.getElementById('detailImage');
+            const colors = ['#ff6b6b', '#4ecdc4', '#45b7d8', '#96ceb4', '#feca57'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            
+            image.style.filter = `hue-rotate(${Math.random() * 360}deg) saturate(1.5)`;
+            image.classList.add('glow-effect');
+            
+            setTimeout(() => {
+                image.classList.remove('glow-effect');
+            }, 2000);
+        }
+
+        // Table row click handler
+        document.querySelectorAll('#relationshipsTable tbody tr').forEach(row => {
+            row.addEventListener('click', function() {
+                const id = this.dataset.id;
+                showDetails(id);
+            });
+        });
+
+        // Show details panel
+        function showDetails(id) {
+            const panel = document.getElementById('detailsPanel');
+            const image = document.getElementById('detailImage');
+            const text = document.getElementById('textContent');
+            
+            panel.dataset.selected = id;
+            image.src = relationshipData[id].image;
+            text.textContent = relationshipData[id].text;
+            
+            panel.style.display = 'block';
+            
+            // Add color transition effect
+            image.classList.add('color-transition');
+            setTimeout(() => {
+                image.classList.remove('color-transition');
+            }, 2000);
+        }
+
+        // Initialize with first relationship
+        window.onload = function() {
+            showDetails('1');
+        };
+    </script>
+</body>
+</html>
